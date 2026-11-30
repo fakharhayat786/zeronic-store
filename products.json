@@ -1,1 +1,61 @@
-{"_note":"ZERONIC product catalogue — single source of truth for prices, colours and images. DEMO DATA: all products below are placeholders and will be replaced with real products. To change a product, edit this file only — the cart, checkout and order pricing all read from it. The server re-prices every order from this file, so prices shown on pages are never trusted on their own.","products":[{"colours":[{"image":"assets/airpods-1.png","name":"Flex Black"},{"image":"assets/airpods-2.png","name":"Flex White"}],"comparePrice":7000,"demo":true,"image":"assets/airpods-1.png","name":"ZERONIC Flex Earbuds","page":"product.html","price":4950,"shortDesc":"Ultra Bass | Clear Sound | USB-C","sku":"flex"},{"colours":[{"image":"assets/airpods-2.png","name":"Standard"}],"comparePrice":null,"demo":true,"image":"assets/airpods-2.png","name":"ZERONIC Gaming Pods","page":"gaming-pods.html","price":5250,"shortDesc":"Mode Switch | Dual Mic for Calls","sku":"gaming-pods"},{"colours":[{"image":"assets/airpods-3.png","name":"Standard"}],"comparePrice":null,"demo":true,"image":"assets/airpods-3.png","name":"ZERONIC Pro Wireless","page":"pro-wireless.html","price":6490,"shortDesc":"ANC Mode | High Fidelity Sound","sku":"pro-wireless"}],"settings":{"currency":"PKR","deliveryFee":0,"freeShipping":true,"supportEmail":"support@zeronicpk.store","supportPhone":"+92 342 0672554","supportPhoneDisplay":"+92 342 0672554","supportWhatsApp":"https://wa.me/923420672554"}}
+{
+  "_note": "ZERONIC product catalogue \u2014 single source of truth for prices, colours and images. Buds Pro 10 is the first real HHC-sourced product (HHC ID 3763623, listed 30 Nov 2026); Gaming Pods and Pro Wireless remain demo placeholders. The server re-prices every order from this file, so prices shown on pages are never trusted on their own.",
+  "products": [
+    {
+      "sku": "buds-pro-10",
+      "name": "Buds Pro 10 Wireless Earbuds",
+      "price": 1999,
+      "comparePrice": 2499,
+      "image": "assets/buds-pro-10-1.jpg",
+      "shortDesc": "ANC/ENC | Touch Control | Hi-Fi Stereo",
+      "page": "product.html",
+      "colours": [
+        {
+          "name": "Black",
+          "image": "assets/buds-pro-10-1.jpg"
+        }
+      ]
+    },
+    {
+      "sku": "gaming-pods",
+      "name": "ZERONIC Gaming Pods",
+      "price": 5250,
+      "comparePrice": null,
+      "demo": true,
+      "image": "assets/airpods-2.png",
+      "shortDesc": "Mode Switch | Dual Mic for Calls",
+      "page": "gaming-pods.html",
+      "colours": [
+        {
+          "name": "Standard",
+          "image": "assets/airpods-2.png"
+        }
+      ]
+    },
+    {
+      "sku": "pro-wireless",
+      "name": "ZERONIC Pro Wireless",
+      "price": 6490,
+      "comparePrice": null,
+      "demo": true,
+      "image": "assets/airpods-3.png",
+      "shortDesc": "ANC Mode | High Fidelity Sound",
+      "page": "pro-wireless.html",
+      "colours": [
+        {
+          "name": "Standard",
+          "image": "assets/airpods-3.png"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "currency": "PKR",
+    "deliveryFee": 0,
+    "freeShipping": true,
+    "supportEmail": "support@zeronicpk.store",
+    "supportPhone": "+92 342 0672554",
+    "supportPhoneDisplay": "+92 342 0672554",
+    "supportWhatsApp": "https://wa.me/923420672554"
+  }
+}

@@ -29,15 +29,14 @@
     },
     products: [
       {
-        sku: 'flex',
-        name: 'ZERONIC Flex Earbuds',
-        price: 4950,
-        comparePrice: 7000,
-        image: 'assets/airpods-1.png',
-        shortDesc: 'Ultra Bass | Clear Sound | USB-C',
+        sku: 'buds-pro-10',
+        name: 'Buds Pro 10 Wireless Earbuds',
+        price: 1999,
+        comparePrice: 2499,
+        image: 'assets/buds-pro-10-1.jpg',
+        shortDesc: 'ANC/ENC | Touch Control | Hi-Fi Stereo',
         colours: [
-          { name: 'Flex Black', image: 'assets/airpods-1.png' },
-          { name: 'Flex White', image: 'assets/airpods-2.png' }
+          { name: 'Black', image: 'assets/buds-pro-10-1.jpg' }
         ]
       },
       {
