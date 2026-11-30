@@ -283,10 +283,12 @@
       .th-counter-arrow {
         background: transparent !important;
         border: none !important;
-        font-size: 18px !important;
+        font-size: 22px !important;
         color: #9aa3ad !important;
         cursor: pointer;
-        padding: 0 12px;
+        padding: 12px 18px;
+        min-width: 48px;
+        min-height: 48px;
         font-family: inherit;
         transition: color 0.2s ease;
       }
@@ -2633,14 +2635,19 @@
     ========================================================= */
     @media (max-width: 768px) {
       /* Gallery Image & Frame containment */
+      .product-media-column {
+        margin: 0 -14px;
+      }
       .gallery-main-frame {
         aspect-ratio: 1 / 1;
-        max-height: 380px;
-        margin: 0 auto;
+        max-height: none;
+        margin: 0;
+        width: 100%;
+        touch-action: pan-y;
       }
       .gallery-main-img {
-        padding: 16px;
-        max-height: 340px;
+        padding: 0;
+        max-height: none;
         width: 100%;
         height: 100%;
         object-fit: contain;
@@ -3847,6 +3854,10 @@
             selectedImg = src;
           }, 120);
         }
+        const thumbIdx = Array.from(thumbs).indexOf(t);
+        if (thumbIdx >= 0 && typeof znShowGalleryImage === "function") {
+          znShowGalleryImage(thumbIdx + 1);
+        }
         if (t.dataset.variant) {
           setColor(t.dataset.variant, false);
         }
@@ -4075,29 +4086,42 @@
       'assets/buds-pro-10-4.webp'
     ];
 
-    function shiftMobileGalleryFrameDirection(directionDeltaValue) {
-      activeMobilePhotoFrameIndex += directionDeltaValue;
-
-      // Loop barrier limits calculations configuration hooks
-      if (activeMobilePhotoFrameIndex > totalRegisteredAssetImages) {
-        activeMobilePhotoFrameIndex = 1;
-      }
-      if (activeMobilePhotoFrameIndex < 1) {
-        activeMobilePhotoFrameIndex = totalRegisteredAssetImages;
-      }
-
-      // Live display string counter data node switcher interface
-      const counterUIElement = document.getElementById("thLiveMobileSlideNumber");
+    function znShowGalleryImage(index) {
+      if (index > totalRegisteredAssetImages) index = 1;
+      if (index < 1) index = totalRegisteredAssetImages;
+      activeMobilePhotoFrameIndex = index;
+      var counterUIElement = document.getElementById("thLiveMobileSlideNumber");
       if (counterUIElement) {
-        counterUIElement.textContent = `${activeMobilePhotoFrameIndex} / ${totalRegisteredAssetImages}`;
+        counterUIElement.textContent = index + " / " + totalRegisteredAssetImages;
       }
-
-      // Target display image frame source layout tracking rule
-      const mainImgNode = document.querySelector(".product-gallery-main img") || document.querySelector(".th-product-img") || document.getElementById("thMainDisplayCanvas");
+      var mainImgNode = document.getElementById("mainGalleryImg");
       if (mainImgNode) {
-        mainImgNode.src = zeronicImageRepository[activeMobilePhotoFrameIndex - 1];
+        mainImgNode.src = zeronicImageRepository[index - 1];
       }
+      var thumbNodes = document.querySelectorAll(".th-thumb-item");
+      thumbNodes.forEach(function (t, i) { t.classList.toggle("active", i === index - 1); });
     }
+
+    function shiftMobileGalleryFrameDirection(directionDeltaValue) {
+      znShowGalleryImage(activeMobilePhotoFrameIndex + directionDeltaValue);
+    }
+
+    (function () {
+      var frame = document.querySelector(".gallery-main-frame");
+      if (!frame) return;
+      var startX = 0, startY = 0;
+      frame.addEventListener("touchstart", function (e) {
+        startX = e.changedTouches[0].clientX;
+        startY = e.changedTouches[0].clientY;
+      }, { passive: true });
+      frame.addEventListener("touchend", function (e) {
+        var dx = e.changedTouches[0].clientX - startX;
+        var dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          shiftMobileGalleryFrameDirection(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+    })();
   </script>
     <!-- ZERONIC Ultimate Mobile Core Alignment Patch Integration Rules -->
   <style>
