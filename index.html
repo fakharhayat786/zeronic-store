@@ -71,7 +71,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=Poppins:wght@600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
 
@@ -155,7 +155,7 @@
     }
 
     .section-title {
-      font-family: "Manrope", sans-serif;
+      font-family: "Inter", sans-serif;
       font-size: clamp(36px, 4.5vw, 64px);
       line-height: 1.05;
       letter-spacing: -0.04em;
@@ -252,7 +252,7 @@
       align-items: center;
       gap: 8px;
       padding: 0 24px;
-      font-family: "Poppins", "Inter", sans-serif;
+      font-family: "Inter", sans-serif;
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.07em;
@@ -440,7 +440,7 @@
     }
 
     .hero-title {
-      font-family: "Manrope", sans-serif;
+      font-family: "Inter", sans-serif;
       font-size: clamp(48px, 5.5vw, 80px);
       line-height: 1.02;
       letter-spacing: -0.05em;
@@ -543,7 +543,7 @@
         margin-bottom: 8px;
       }
       .hero-mobile-title {
-        font-family: "Manrope", sans-serif;
+        font-family: "Inter", sans-serif;
         font-size: 36px;
         line-height: 1.08;
         letter-spacing: -0.04em;
@@ -569,7 +569,7 @@
         background: #0062d8 !important;
         color: #ffffff !important;
         border: none !important;
-        font-family: "Manrope", sans-serif;
+        font-family: "Inter", sans-serif;
         font-size: 13px;
         font-weight: 700;
         padding: 11px 24px;
@@ -613,7 +613,7 @@
   display: flex;
   white-space: nowrap;
   gap: 44px;
-  font-family: "Poppins", "Inter", sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -660,7 +660,7 @@
 }
 
 .bestseller-heading {
-  font-family: "Manrope", sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 36px;
   font-weight: 800;
   color: #111111; /* "Best" word ko hamesha pitch black rakhega */
@@ -752,7 +752,7 @@
 }
 
 .th-product-title {
-  font-family: "Manrope", sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 16px;
   font-weight: 800;
   color: #111111;
@@ -905,7 +905,7 @@
     }
 
     .experience-title {
-      font-family: "Manrope", sans-serif;
+      font-family: "Inter", sans-serif;
       font-size: clamp(42px, 5.5vw, 76px);
       line-height: 0.98;
       letter-spacing: -0.05em;
@@ -1126,7 +1126,7 @@
       gap: 10px;
     }
     .thfs-name {
-      font-family: "Poppins", "Manrope", sans-serif;
+      font-family: "Inter", sans-serif;
       font-size: clamp(19px, 2.5vw, 22px);
       font-weight: 700;
       color: #0f172a;
@@ -1141,7 +1141,7 @@
       gap: 8px;
       background: #0062d8;
       color: #ffffff !important;
-      font-family: "Poppins", "Inter", sans-serif;
+      font-family: "Inter", sans-serif;
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.02em;
@@ -1202,7 +1202,7 @@
     }
 
     .cta-title {
-      font-family: "Manrope", sans-serif;
+      font-family: "Inter", sans-serif;
       font-size: clamp(38px, 4.5vw, 64px);
       line-height: 1.02;
       letter-spacing: -0.05em;
@@ -1237,7 +1237,7 @@
       background: #0062d8 !important;
       color: #ffffff !important;
       border: none !important;
-      font-family: "Manrope", sans-serif;
+      font-family: "Inter", sans-serif;
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.04em;
@@ -1731,7 +1731,7 @@
     }
 
     .cart-header h3 {
-      font-family: "Manrope", sans-serif;
+      font-family: "Inter", sans-serif;
       font-size: 20px;
       color: #111111;
     }
@@ -1758,7 +1758,7 @@
     }
 
     .empty-cart h4 {
-      font-family: "Manrope", sans-serif;
+      font-family: "Inter", sans-serif;
       font-size: 18px;
       color: #111111;
       margin-bottom: 8px;
@@ -1898,6 +1898,21 @@
       }
     }
   </style>
+
+<style>
+/* Design-audit fix: full-width desktop footer (accordion stays mobile-only) */
+@media (min-width: 769px) {
+  .techhunk-footer-card { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.5fr; gap: 36px; max-width: 1200px; padding: 44px 48px; text-align: left; }
+  .techhunk-footer-card .th-brand-block { grid-column: 1; grid-row: 1; margin-top: 0; }
+  .techhunk-footer-card .th-help-block { grid-column: 1; grid-row: 2; }
+  .techhunk-footer-card .mcard__news { grid-column: 4; grid-row: 1 / 3; margin-top: 0; }
+  .techhunk-footer-card .th-accordion { border-bottom: none; }
+  .techhunk-footer-card .th-accordion-content { display: block !important; max-height: none !important; overflow: visible !important; }
+  .techhunk-footer-card .th-accordion-icon { display: none; }
+  .techhunk-footer-card .th-accordion-header { cursor: default; padding-top: 0; }
+}
+</style>
+<style>.products-carousel-wrapper{justify-content:center}</style>
 </head>
 
 <body>
@@ -1909,18 +1924,18 @@
   <div class="announcement" role="region" aria-label="Store Announcement">
     <div class="announcement-track">
       <div class="announcement-content">
-        <span class="announcement-item"><span class="announcement-sep">✦</span> 🚚 FREE SHIPPING ACROSS PAKISTAN</span>
-        <span class="announcement-item"><span class="announcement-sep">✦</span> ⚡ CASH ON DELIVERY (COD) AVAILABLE</span>
-        <span class="announcement-item"><span class="announcement-sep">✦</span> 🛡️ 13 MONTHS OFFICIAL REPLACEMENT WARRANTY</span>
-        <span class="announcement-item"><span class="announcement-sep">✦</span> 🔄 7 DAYS EASY RETURN & REFUND POLICY</span>
-        <span class="announcement-item"><span class="announcement-sep">✦</span> 📞 CUSTOMER SUPPORT MON-SAT 8AM-6PM</span>
+        <span class="announcement-item"><span class="announcement-sep">✦</span> FREE SHIPPING ACROSS PAKISTAN</span>
+        <span class="announcement-item"><span class="announcement-sep">✦</span> CASH ON DELIVERY (COD) AVAILABLE</span>
+        <span class="announcement-item"><span class="announcement-sep">✦</span> 13 MONTHS OFFICIAL REPLACEMENT WARRANTY</span>
+        <span class="announcement-item"><span class="announcement-sep">✦</span> 7 DAYS EASY RETURN & REFUND POLICY</span>
+        <span class="announcement-item"><span class="announcement-sep">✦</span> CUSTOMER SUPPORT MON-SAT 8AM-6PM</span>
       </div>
       <div class="announcement-content" aria-hidden="true">
-        <span class="announcement-item"><span class="announcement-sep">✦</span> 🚚 FREE SHIPPING ACROSS PAKISTAN</span>
-        <span class="announcement-item"><span class="announcement-sep">✦</span> ⚡ CASH ON DELIVERY (COD) AVAILABLE</span>
-        <span class="announcement-item"><span class="announcement-sep">✦</span> 🛡️ 13 MONTHS OFFICIAL REPLACEMENT WARRANTY</span>
-        <span class="announcement-item"><span class="announcement-sep">✦</span> 🔄 7 DAYS EASY RETURN & REFUND POLICY</span>
-        <span class="announcement-item"><span class="announcement-sep">✦</span> 📞 CUSTOMER SUPPORT MON-SAT 8AM-6PM</span>
+        <span class="announcement-item"><span class="announcement-sep">✦</span> FREE SHIPPING ACROSS PAKISTAN</span>
+        <span class="announcement-item"><span class="announcement-sep">✦</span> CASH ON DELIVERY (COD) AVAILABLE</span>
+        <span class="announcement-item"><span class="announcement-sep">✦</span> 13 MONTHS OFFICIAL REPLACEMENT WARRANTY</span>
+        <span class="announcement-item"><span class="announcement-sep">✦</span> 7 DAYS EASY RETURN & REFUND POLICY</span>
+        <span class="announcement-item"><span class="announcement-sep">✦</span> CUSTOMER SUPPORT MON-SAT 8AM-6PM</span>
       </div>
     </div>
   </div>
@@ -2036,9 +2051,8 @@
       <div class="hero-mobile-container">
         <div class="hero-mobile-banner-wrap">
           <img
-            src="assets/mobile-hero-banner.webp"
-            alt="ZERONIC Wireless Earbuds"
-            onerror="this.onerror=null; this.src='assets/buds-pro-10-1.jpg';"
+            src="assets/buds-pro-10-1.jpg"
+            alt="Buds Pro 10 Wireless Earbuds"
           />
           <div class="hero-mobile-overlay">
             <div class="hero-mobile-top">
@@ -2111,7 +2125,7 @@
       <span class="th-rating-val">New arrival</span>
     </a>
     <div class="th-card-bottom">
-      <span class="th-price">Rs.1,999.00</span>
+      <span class="th-price">Rs.1,999</span>
       <a
         href="product.html"
         class="th-buy-btn"
@@ -2123,70 +2137,6 @@
     </div>
   </div>
 </article>
-
-          <!-- PRODUCT 2 -->
-          <article class="th-product-card" data-product="gaming-pods" data-page="gaming-pods.html">
-            <div class="th-card-image-wrap">
-              <span class="th-badge">Low Latency</span>
-              <a class="th-card-img-link" href="gaming-pods.html" aria-label="View ZERONIC Gaming Pods">
-                <img
-                  class="th-product-img"
-                  src="assets/airpods-2.png"
-                  alt="ZERONIC Gaming Pods"
-                />
-              </a>
-            </div>
-            <div class="th-card-info">
-              <h3 class="th-product-title">ZERONIC Gaming Pods</h3>
-              <p class="th-product-desc">Mode Switch | Dual Mic for Calls</p>
-              <a class="th-rating-row" href="gaming-pods.html#reviews" style="text-decoration: none;" aria-label="Read ZERONIC Gaming Pods reviews">
-                <div class="th-stars">★★★★★</div>
-                <span class="th-rating-val">4.8</span>
-              </a>
-              <div class="th-card-bottom">
-                <span class="th-price">Rs.5,250.00</span>
-                <button
-                  class="th-buy-btn"
-                  onclick="addToCart('gaming-pods')"
-                  aria-label="Buy ZERONIC Gaming Pods"
-                >
-                  Buy Now
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <!-- PRODUCT 3 -->
-          <article class="th-product-card" data-product="pro-wireless" data-page="pro-wireless.html">
-            <div class="th-card-image-wrap">
-              <span class="th-badge">Active Noise Cancellation</span>
-              <a class="th-card-img-link" href="pro-wireless.html" aria-label="View ZERONIC Pro Wireless">
-                <img
-                  class="th-product-img"
-                  src="assets/airpods-3.png"
-                  alt="ZERONIC Pro Wireless"
-                />
-              </a>
-            </div>
-            <div class="th-card-info">
-              <h3 class="th-product-title">ZERONIC Pro Wireless</h3>
-              <p class="th-product-desc">ANC Mode | High Fidelity Sound</p>
-              <a class="th-rating-row" href="pro-wireless.html#reviews" style="text-decoration: none;" aria-label="Read ZERONIC Pro Wireless reviews">
-                <div class="th-stars">★★★★★</div>
-                <span class="th-rating-val">4.9</span>
-              </a>
-              <div class="th-card-bottom">
-                <span class="th-price">Rs.6,490.00</span>
-                <button
-                  class="th-buy-btn"
-                  onclick="addToCart('pro-wireless')"
-                  aria-label="Buy ZERONIC Pro Wireless"
-                >
-                  Buy Now
-                </button>
-              </div>
-            </div>
-          </article>
 
         </div>
 
@@ -2214,7 +2164,7 @@
           </div>
           <!-- Customer Support -->
           <div class="th-icon-unit">
-            <img class="th-icon" src="assets/satisfied-customers.webp" alt="Customer Support" loading="lazy">
+            <svg class="th-icon" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
             <div class="th-title">Customer Support</div>
           </div>
         </div>
@@ -2235,7 +2185,7 @@
               <span>Designed around you.</span>
             </h2>
             <p class="experience-description">
-              Great audio hardware should integrate seamlessly into your routine. ZERONIC pairs minimal industrial aesthetics with acoustic clarity, delivering immersive sound without distraction.
+              Buds Pro 10 gives you ANC for focus and ENC for clearer calls, with touch controls and Hi-Fi stereo sound. Order with cash on delivery — shipping is free across Pakistan.
             </p>
 
           </div>
@@ -2244,7 +2194,7 @@
             <div class="shopify-section">
               <section class="dual-heading">
                 <div class="page-width">
-                  <h2 class="dual-heading__title" style="display:flex; flex-wrap:wrap; gap: 6px; justify-content:center; text-align: center; font-size: 26px; line-height: 1.2; font-family: 'Poppins', sans-serif; letter-spacing: -0.02em; margin-bottom: 4px;">
+                  <h2 class="dual-heading__title" style="display:flex; flex-wrap:wrap; gap: 6px; justify-content:center; text-align: center; font-size: 26px; line-height: 1.2; font-family: 'Inter', sans-serif; letter-spacing: -0.02em; margin-bottom: 4px;">
                     <span style="color: #000000; font-weight: 600; font-style: normal;">ZERONIC</span>
                     <span style="color: #0062d8; font-weight: 800; font-style: normal;">Earbuds</span>
                   </h2>
@@ -2306,24 +2256,23 @@
               <span>Your sound.</span>
             </h2>
             <p class="cta-description">
-              Elevate your daily rhythm with personal audio designed for seamless listening, distinct clarity, and timeless aesthetic.
+              One pair for work, travel and everyday listening: ANC/ENC, touch control and Hi-Fi stereo, delivered free anywhere in Pakistan with cash on delivery.
             </p>
+            <div class="cta-actions">
+              <a
+                href="#earbuds"
+                class="btn btn-blue"
+              >
+                View Collection
+              </a>
+            </div>
           </div>
 
           <img
             class="cta-image"
             src="assets/buds-pro-10-2.webp"
-            alt="ZERONIC Premium Wireless Earbuds"
+            alt="Buds Pro 10 Wireless Earbuds"
           />
-
-          <div class="cta-actions">
-            <a
-              href="#earbuds"
-              class="btn btn-blue"
-            >
-              View Collection
-            </a>
-          </div>
 
         </div>
       </div>

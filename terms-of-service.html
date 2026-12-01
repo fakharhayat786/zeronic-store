@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=Poppins:wght@600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
 
@@ -357,7 +357,7 @@
     }
 
     .policy-title {
-      font-family: "Manrope", "Inter", sans-serif;
+      font-family: "Inter", sans-serif;
       font-size: clamp(28px, 4vw, 38px);
       font-weight: 800;
       letter-spacing: -0.03em;
@@ -389,7 +389,7 @@
     }
 
     .policy-clean-article h2 {
-      font-family: "Manrope", "Inter", sans-serif;
+      font-family: "Inter", sans-serif;
       font-size: 19px;
       font-weight: 800;
       color: #0a0a0a;
@@ -973,7 +973,7 @@
     }
 
     .cart-header h3 {
-      font-family: "Manrope", sans-serif;
+      font-family: "Inter", sans-serif;
       font-size: 18px;
       font-weight: 700;
     }
@@ -1008,7 +1008,7 @@
     }
 
     .empty-cart h4 {
-      font-family: "Manrope", sans-serif;
+      font-family: "Inter", sans-serif;
       font-size: 16px;
       font-weight: 700;
       margin-bottom: 8px;
@@ -1038,6 +1038,20 @@
       background: #004eb0;
     }
   </style>
+
+<style>
+/* Design-audit fix: full-width desktop footer (accordion stays mobile-only) */
+@media (min-width: 769px) {
+  .techhunk-footer-card { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.5fr; gap: 36px; max-width: 1200px; padding: 44px 48px; text-align: left; }
+  .techhunk-footer-card .th-brand-block { grid-column: 1; grid-row: 1; margin-top: 0; }
+  .techhunk-footer-card .th-help-block { grid-column: 1; grid-row: 2; }
+  .techhunk-footer-card .mcard__news { grid-column: 4; grid-row: 1 / 3; margin-top: 0; }
+  .techhunk-footer-card .th-accordion { border-bottom: none; }
+  .techhunk-footer-card .th-accordion-content { display: block !important; max-height: none !important; overflow: visible !important; }
+  .techhunk-footer-card .th-accordion-icon { display: none; }
+  .techhunk-footer-card .th-accordion-header { cursor: default; padding-top: 0; }
+}
+</style>
 </head>
 <body>
   <a class="zn-skip-link" href="#main-content">Skip to main content</a>
@@ -1048,18 +1062,18 @@
   <div class="announcement" role="region" aria-label="Store Announcement">
     <div class="announcement-track">
       <div class="announcement-content">
-        <span class="announcement-item"><span class="announcement-sep">✦</span> 🚚 FREE SHIPPING ACROSS PAKISTAN</span>
-        <span class="announcement-item"><span class="announcement-sep">✦</span> ⚡ CASH ON DELIVERY (COD) AVAILABLE</span>
-        <span class="announcement-item"><span class="announcement-sep">✦</span> 🛡️ 13 MONTHS OFFICIAL REPLACEMENT WARRANTY</span>
-        <span class="announcement-item"><span class="announcement-sep">✦</span> 🔄 7 DAYS EASY RETURN & REFUND POLICY</span>
-        <span class="announcement-item"><span class="announcement-sep">✦</span> 📞 CUSTOMER SUPPORT MON-SAT 8AM-6PM</span>
+        <span class="announcement-item"><span class="announcement-sep">✦</span> FREE SHIPPING ACROSS PAKISTAN</span>
+        <span class="announcement-item"><span class="announcement-sep">✦</span> CASH ON DELIVERY (COD) AVAILABLE</span>
+        <span class="announcement-item"><span class="announcement-sep">✦</span> 13 MONTHS OFFICIAL REPLACEMENT WARRANTY</span>
+        <span class="announcement-item"><span class="announcement-sep">✦</span> 7 DAYS EASY RETURN & REFUND POLICY</span>
+        <span class="announcement-item"><span class="announcement-sep">✦</span> CUSTOMER SUPPORT MON-SAT 8AM-6PM</span>
       </div>
       <div class="announcement-content" aria-hidden="true">
-        <span class="announcement-item"><span class="announcement-sep">✦</span> 🚚 FREE SHIPPING ACROSS PAKISTAN</span>
-        <span class="announcement-item"><span class="announcement-sep">✦</span> ⚡ CASH ON DELIVERY (COD) AVAILABLE</span>
-        <span class="announcement-item"><span class="announcement-sep">✦</span> 🛡️ 13 MONTHS OFFICIAL REPLACEMENT WARRANTY</span>
-        <span class="announcement-item"><span class="announcement-sep">✦</span> 🔄 7 DAYS EASY RETURN & REFUND POLICY</span>
-        <span class="announcement-item"><span class="announcement-sep">✦</span> 📞 CUSTOMER SUPPORT MON-SAT 8AM-6PM</span>
+        <span class="announcement-item"><span class="announcement-sep">✦</span> FREE SHIPPING ACROSS PAKISTAN</span>
+        <span class="announcement-item"><span class="announcement-sep">✦</span> CASH ON DELIVERY (COD) AVAILABLE</span>
+        <span class="announcement-item"><span class="announcement-sep">✦</span> 13 MONTHS OFFICIAL REPLACEMENT WARRANTY</span>
+        <span class="announcement-item"><span class="announcement-sep">✦</span> 7 DAYS EASY RETURN & REFUND POLICY</span>
+        <span class="announcement-item"><span class="announcement-sep">✦</span> CUSTOMER SUPPORT MON-SAT 8AM-6PM</span>
       </div>
     </div>
   </div>
