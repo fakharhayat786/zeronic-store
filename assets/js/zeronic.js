@@ -40,22 +40,22 @@
         ]
       },
       {
-        sku: 'gaming-pods',
-        name: 'ZERONIC Gaming Pods',
-        price: 5250,
-        comparePrice: null,
-        image: 'assets/airpods-2.png',
-        shortDesc: 'Mode Switch | Dual Mic for Calls',
-        colours: [{ name: 'Standard', image: 'assets/airpods-2.png' }]
+        sku: 'm90-pro',
+        name: 'M90 Pro Gaming Earbuds',
+        price: 1799,
+        comparePrice: 2299,
+        image: 'assets/m90-pro-1.jpg',
+        shortDesc: 'Gaming | ENC | LED Display',
+        colours: [{ name: 'Standard', image: 'assets/m90-pro-1.jpg' }]
       },
       {
-        sku: 'pro-wireless',
-        name: 'ZERONIC Pro Wireless',
-        price: 6490,
-        comparePrice: null,
-        image: 'assets/airpods-3.png',
-        shortDesc: 'ANC Mode | High Fidelity Sound',
-        colours: [{ name: 'Standard', image: 'assets/airpods-3.png' }]
+        sku: 'a9-pro',
+        name: 'A9 Pro Wireless Earbuds',
+        price: 2399,
+        comparePrice: 2899,
+        image: 'assets/a9-pro-1.jpg',
+        shortDesc: 'Touch Screen Case | ANC | 36H Playback',
+        colours: [{ name: 'Black', image: 'assets/a9-pro-1.jpg' }]
       }
     ]
   };

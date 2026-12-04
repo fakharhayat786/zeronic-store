@@ -1,5 +1,5 @@
 {
-  "_note": "ZERONIC product catalogue \u2014 single source of truth for prices, colours and images. Buds Pro 10 is the first real HHC-sourced product (HHC ID 3763623, listed 30 Nov 2026); Gaming Pods and Pro Wireless remain demo placeholders. The server re-prices every order from this file, so prices shown on pages are never trusted on their own.",
+  "_note": "ZERONIC product catalogue — single source of truth for prices, colours and images. All three products are real HHC-sourced: Buds Pro 10 (HHC ID 3763623), M90 Pro Gaming Earbuds (HHC ID 3752812) and A9 Pro Wireless Earbuds (HHC ID 3769367), listed 4 Dec 2026. The server re-prices every order from this file, so prices shown on pages are never trusted on their own.",
   "products": [
     {
       "sku": "buds-pro-10",
@@ -17,34 +17,32 @@
       ]
     },
     {
-      "sku": "gaming-pods",
-      "name": "ZERONIC Gaming Pods",
-      "price": 5250,
-      "comparePrice": null,
-      "demo": true,
-      "image": "assets/airpods-2.png",
-      "shortDesc": "Mode Switch | Dual Mic for Calls",
-      "page": "gaming-pods.html",
+      "sku": "m90-pro",
+      "name": "M90 Pro Gaming Earbuds",
+      "price": 1799,
+      "comparePrice": 2299,
+      "image": "assets/m90-pro-1.jpg",
+      "shortDesc": "Gaming | ENC | LED Display",
+      "page": "m90-pro.html",
       "colours": [
         {
           "name": "Standard",
-          "image": "assets/airpods-2.png"
+          "image": "assets/m90-pro-1.jpg"
         }
       ]
     },
     {
-      "sku": "pro-wireless",
-      "name": "ZERONIC Pro Wireless",
-      "price": 6490,
-      "comparePrice": null,
-      "demo": true,
-      "image": "assets/airpods-3.png",
-      "shortDesc": "ANC Mode | High Fidelity Sound",
-      "page": "pro-wireless.html",
+      "sku": "a9-pro",
+      "name": "A9 Pro Wireless Earbuds",
+      "price": 2399,
+      "comparePrice": 2899,
+      "image": "assets/a9-pro-1.jpg",
+      "shortDesc": "Touch Screen Case | ANC | 36H Playback",
+      "page": "a9-pro.html",
       "colours": [
         {
-          "name": "Standard",
-          "image": "assets/airpods-3.png"
+          "name": "Black",
+          "image": "assets/a9-pro-1.jpg"
         }
       ]
     }
