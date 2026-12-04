@@ -2135,7 +2135,7 @@
     .side-menu-header {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
       padding-bottom: 20px;
       border-bottom: 1px solid var(--border-dark);
     }
@@ -2888,7 +2888,7 @@
 
       <div class="header-center">
         <a
-          href="#home"
+          href="index.html"
           class="header-logo"
           aria-label="ZERONIC Home"
         >
@@ -3487,9 +3487,9 @@
         </button>
         <div class="th-accordion-content">
           <div class="th-links">
-            <a href="#earbuds">Earbuds</a>
-            <a href="#earbuds">New Arrivals</a>
-            <a href="#earbuds">Best Sellers</a>
+            <a href="index.html#earbuds">Earbuds</a>
+            <a href="index.html#earbuds">New Arrivals</a>
+            <a href="index.html#earbuds">Best Sellers</a>
           </div>
         </div>
       </div>
@@ -3508,7 +3508,7 @@
             <a href="returns-policy.html">Returns &amp; Refunds</a>
             <a href="terms-of-service.html">Terms of Service</a>
             <a href="track-order.html">Track Order</a>
-            <a href="contact-us.html">Contact us</a>
+            <a href="#contact">Contact us</a>
           </div>
         </div>
       </div>
@@ -3591,18 +3591,6 @@
     id="sideMenu"
   >
     <div class="side-menu-header">
-      <a
-        href="#home"
-        class="side-menu-logo"
-        aria-label="ZERONIC Home"
-      >
-        <img
-          src="assets/logo.svg"
-          alt="ZERONIC"
-          width="115"
-          height="20"
-        />
-      </a>
       <button
         class="close-btn"
         id="menuClose"
@@ -3616,19 +3604,19 @@
     </div>
 
     <nav class="menu-links">
-      <a href="#home">
+      <a href="index.html">
         <span class="menu-item-text">Home</span>
         <svg class="menu-arrow" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="9 18 15 12 9 6"></polyline>
         </svg>
       </a>
-      <a href="#earbuds">
+      <a href="index.html#earbuds">
         <span class="menu-item-text">Earbuds</span>
         <svg class="menu-arrow" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="9 18 15 12 9 6"></polyline>
         </svg>
       </a>
-      <a href="contact-us.html">
+      <a href="#contact">
         <span class="menu-item-text">Contact Us</span>
         <svg class="menu-arrow" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="9 18 15 12 9 6"></polyline>
@@ -3819,6 +3807,7 @@
 
     menuOpen?.addEventListener("click", openSideMenu);
     menuClose?.addEventListener("click", closeSideMenu);
+    document.querySelectorAll(".menu-links a").forEach(a => a.addEventListener("click", closeSideMenu));
 
     searchOpen?.addEventListener("click", () => {
       searchPanel.classList.add("active");

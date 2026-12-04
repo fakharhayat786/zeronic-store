@@ -1529,7 +1529,7 @@
     .side-menu-header {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
       padding-bottom: 20px;
       border-bottom: 1px solid var(--border-dark);
     }
@@ -2379,7 +2379,7 @@
             <a href="returns-policy.html">Returns &amp; Refunds</a>
             <a href="terms-of-service.html">Terms of Service</a>
             <a href="track-order.html">Track Order</a>
-            <a href="contact-us.html">Contact us</a>
+            <a href="#contact">Contact us</a>
           </div>
         </div>
       </div>
@@ -2462,18 +2462,6 @@
     id="sideMenu"
   >
     <div class="side-menu-header">
-      <a
-        href="#home"
-        class="side-menu-logo"
-        aria-label="ZERONIC Home"
-      >
-        <img
-          src="assets/logo.svg"
-          alt="ZERONIC"
-          width="115"
-          height="20"
-        />
-      </a>
       <button
         class="close-btn"
         id="menuClose"
@@ -2493,13 +2481,13 @@
           <polyline points="9 18 15 12 9 6"></polyline>
         </svg>
       </a>
-      <a href="product.html">
+      <a href="#earbuds">
         <span class="menu-item-text">Earbuds</span>
         <svg class="menu-arrow" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="9 18 15 12 9 6"></polyline>
         </svg>
       </a>
-      <a href="contact-us.html">
+      <a href="#contact">
         <span class="menu-item-text">Contact Us</span>
         <svg class="menu-arrow" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="9 18 15 12 9 6"></polyline>
@@ -2629,6 +2617,7 @@
 
     menuOpen.addEventListener("click", openMenu);
     menuClose.addEventListener("click", closeMenu);
+    document.querySelectorAll(".menu-links a").forEach(a => a.addEventListener("click", closeMenu));
 
     /* Search Control */
     function openSearch() {
