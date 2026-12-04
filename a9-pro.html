@@ -304,6 +304,10 @@
         font-family: "Inter", sans-serif;
       }
 
+      .th-gallery-dots { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 18px; }
+      .th-gallery-dot { width: 8px; height: 8px; border-radius: 999px; background: #c7cbd1; display: inline-block; }
+      .th-gallery-dot.active { background: #111111; }
+
 /* =========================================================
        ANNOUNCEMENT BAR (MOVING INFINITE MARQUEE)
     ========================================================= */
@@ -2971,7 +2975,7 @@
             <img src="assets/a9-pro-1.jpg" alt="A9 Pro front view" />
           </div>
           <div class="th-thumb-item" data-img="assets/a9-pro-2.jpg" data-variant="Black">
-            <img src="assets/a9-pro-2.jpg" alt="A9 Pro in-case front view" />
+            <img src="assets/a9-pro-2.jpg" alt="A9 Pro case front view" />
           </div>
           <div class="th-thumb-item" data-img="assets/a9-pro-3.jpg" data-variant="Black">
             <img src="assets/a9-pro-3.jpg" alt="A9 Pro side angle view" />
@@ -2992,7 +2996,7 @@
                   <!-- ZERONIC Native Structural Numerical Counter Overlay Module -->
         <div class="th-mobile-counter-wrap">
           <button type="button" class="th-counter-arrow" onclick="shiftMobileGalleryFrameDirection(-1)">&lt;</button>
-          <span class="th-counter-text-display" id="thLiveMobileSlideNumber">1 / 5</span>
+          <span class="th-gallery-dots" id="thGalleryDots" aria-label="Product image indicators"></span>
           <button type="button" class="th-counter-arrow" onclick="shiftMobileGalleryFrameDirection(1)">&gt;</button>
         </div>
 
@@ -3796,10 +3800,11 @@
     const swatches = document.querySelectorAll(".th-swatch-input");
     const colorDisplay = document.getElementById("colorNameDisplay");
 
-    thumbs.forEach(t => {
+    thumbs.forEach((t, thumbIndex) => {
       t.addEventListener("click", () => {
         thumbs.forEach(item => item.classList.remove("active"));
         t.classList.add("active");
+        if (window.znSetGalleryDots) window.znSetGalleryDots(thumbIndex);
         const src = t.dataset.img;
         if (src && mainImg) {
           mainImg.style.opacity = "0.3";
@@ -4046,6 +4051,24 @@
       'assets/a9-pro-5.jpg'
     ];
 
+    window.znSetGalleryDots = function (index) {
+      activeMobilePhotoFrameIndex = index + 1;
+      const dotsWrap = document.getElementById("thGalleryDots");
+      if (!dotsWrap) return;
+      if (dotsWrap.children.length !== totalRegisteredAssetImages) {
+        dotsWrap.innerHTML = "";
+        for (let i = 0; i < totalRegisteredAssetImages; i++) {
+          const dot = document.createElement("span");
+          dot.className = "th-gallery-dot";
+          dotsWrap.appendChild(dot);
+        }
+      }
+      [...dotsWrap.children].forEach(function (dot, i) {
+        dot.classList.toggle("active", i === index);
+      });
+    };
+    window.znSetGalleryDots(0);
+
     function shiftMobileGalleryFrameDirection(directionDeltaValue) {
       activeMobilePhotoFrameIndex += directionDeltaValue;
 
@@ -4057,11 +4080,8 @@
         activeMobilePhotoFrameIndex = totalRegisteredAssetImages;
       }
 
-      // Live display string counter data node switcher interface
-      const counterUIElement = document.getElementById("thLiveMobileSlideNumber");
-      if (counterUIElement) {
-        counterUIElement.textContent = `${activeMobilePhotoFrameIndex} / ${totalRegisteredAssetImages}`;
-      }
+      // Dots indicator (Beats-style): active dot follows the current image
+      if (window.znSetGalleryDots) window.znSetGalleryDots(activeMobilePhotoFrameIndex - 1);
 
       // Target display image frame source layout tracking rule
       const mainImgNode = document.getElementById("mainGalleryImg");
