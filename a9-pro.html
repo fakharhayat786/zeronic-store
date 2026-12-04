@@ -4111,11 +4111,35 @@
       }
 
       // Target display image frame source layout tracking rule
-      const mainImgNode = document.querySelector(".product-gallery-main img") || document.querySelector(".th-product-img") || document.getElementById("thMainDisplayCanvas");
+      const mainImgNode = document.getElementById("mainGalleryImg");
       if (mainImgNode) {
         mainImgNode.src = zeronicImageRepository[activeMobilePhotoFrameIndex - 1];
       }
+      document.querySelectorAll(".th-thumb-item").forEach(function (thumb, i) {
+        thumb.classList.toggle("active", i === activeMobilePhotoFrameIndex - 1);
+      });
     }
+
+    // Finger swipe on the main gallery image (mobile)
+    (function () {
+      const frame = document.querySelector('.gallery-main-frame');
+      if (!frame) return;
+      frame.style.touchAction = 'pan-y';
+      const img = document.getElementById('mainGalleryImg');
+      if (img) img.setAttribute('draggable', 'false');
+      let startX = 0, startY = 0;
+      frame.addEventListener('touchstart', function (e) {
+        startX = e.changedTouches[0].clientX;
+        startY = e.changedTouches[0].clientY;
+      }, { passive: true });
+      frame.addEventListener('touchend', function (e) {
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          shiftMobileGalleryFrameDirection(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+    })();
   </script>
     <!-- ZERONIC Ultimate Mobile Core Alignment Patch Integration Rules -->
   <style>
