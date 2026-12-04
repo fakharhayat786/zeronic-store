@@ -3101,6 +3101,65 @@
         <!-- Full Width Custom Divider -->
         <div class="hm-custom-divider"></div>
 
+
+        <!-- Feature Highlights (Beats-style card) -->
+        <style>
+          .zn-feat-card { background: #f5f5f7; border-radius: 14px; padding: 22px 20px 16px; margin: 4px 0 18px; }
+          .zn-feat-intro { font-size: 17px; line-height: 1.45; color: #111111; margin: 0 0 20px; }
+          .zn-feat-row { display: flex; align-items: center; gap: 18px; padding: 9px 0; }
+          .zn-feat-row svg { width: 34px; height: 34px; flex: 0 0 34px; stroke: #111111; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+          .zn-feat-row span { font-size: 16.5px; line-height: 1.35; color: #111111; }
+          .zn-feat-card:not(.is-open) .zn-feat-extra { display: none; }
+          .zn-feat-toggle { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; background: none; border: none; padding: 14px 0 6px; font-size: 15.5px; color: #111111; cursor: pointer; }
+          .zn-feat-toggle u { text-underline-offset: 3px; }
+          .zn-feat-toggle svg { width: 16px; height: 16px; stroke: #111111; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+          .zn-feat-card:not(.is-open) .zn-feat-toggle svg { transform: rotate(180deg); }
+        </style>
+        <div class="zn-feat-card is-open" id="znFeatCard">
+          <p class="zn-feat-intro">Wireless earbuds with a smart touch screen case, ANC and clear sound for music, calls and everyday use.</p>
+          <div class="zn-feat-row">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="13" rx="2"></rect><path d="M9 21h6"></path><path d="M12 17.5V21"></path></svg>
+            <span>Smart Touch Screen Case</span>
+          </div>
+          <div class="zn-feat-row">
+            <svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z"></path><path d="M15.5 9.5a4 4 0 0 1 0 5"></path><path d="M18 7a7.5 7.5 0 0 1 0 10"></path></svg>
+            <span>ANC Noise Cancellation</span>
+          </div>
+          <div class="zn-feat-row">
+            <svg viewBox="0 0 24 24"><rect x="2.5" y="8" width="16" height="8" rx="2"></rect><path d="M21 11v2"></path><path d="M6 11v2M9.5 11v2M13 11v2"></path></svg>
+            <span>Up to 36 Hours of Playback with Case</span>
+          </div>
+          <div class="zn-feat-row zn-feat-extra">
+            <svg viewBox="0 0 24 24"><path d="M13 2.5 4.5 13.5H11L9.8 21.5 18.5 10H12L13 2.5Z"></path></svg>
+            <span>Type-C Fast Charging</span>
+          </div>
+          <div class="zn-feat-row zn-feat-extra">
+            <svg viewBox="0 0 24 24"><path d="M12 3 5 5.5v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10v-5L12 3Z"></path><path d="M12 8.2c1.6 2 2.4 3.4 2.4 4.7a2.4 2.4 0 1 1-4.8 0C9.6 11.6 10.4 10.2 12 8.2Z"></path></svg>
+            <span>Sweat &amp; Water Resistance (IPX5 Rated)</span>
+          </div>
+          <div class="zn-feat-row zn-feat-extra">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="3.2"></circle></svg>
+            <span>13mm Speaker Drivers</span>
+          </div>
+          <button type="button" class="zn-feat-toggle" id="znFeatToggle" aria-expanded="true">
+            <u id="znFeatToggleText">Show Less</u>
+            <svg viewBox="0 0 24 24"><path d="m5 15 7-7 7 7"></path></svg>
+          </button>
+        </div>
+        <script>
+          (function () {
+            var card = document.getElementById('znFeatCard');
+            var btn = document.getElementById('znFeatToggle');
+            var txt = document.getElementById('znFeatToggleText');
+            if (!card || !btn) return;
+            btn.addEventListener('click', function () {
+              var open = card.classList.toggle('is-open');
+              txt.textContent = open ? 'Show Less' : 'Show More';
+              btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+          })();
+        </script>
+
         <!-- Customer Reviews Cards Slider (ZERONIC Exact th-jdgm-cards) -->
         <div class="th-jdgm-cards-wrap">
           <div class="th-review-slider" id="inPageReviewSlider">
