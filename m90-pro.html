@@ -123,7 +123,7 @@
       color: #111111;
       background: #ffffff;
       line-height: 1.5;
-      overflow-x: hidden;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -3991,18 +3991,26 @@
       .map(id => document.getElementById(id))
       .filter(Boolean);
 
-    if ("IntersectionObserver" in window && sectionsToWatch.length) {
-      const pillObserver = new IntersectionObserver(entries => {
-        entries.forEach(e => {
-          if (e.isIntersecting) {
-            pillNavLinks.forEach(link => {
-              link.classList.toggle("is-active", link.dataset.target === e.target.id);
-            });
-          }
+    if (sectionsToWatch.length) {
+      const setActivePill = id => {
+        pillNavLinks.forEach(link => {
+          link.classList.toggle("is-active", link.dataset.target === id);
         });
-      }, { rootMargin: "-25% 0px -65% 0px", threshold: 0.1 });
-
-      sectionsToWatch.forEach(s => pillObserver.observe(s));
+      };
+      const updatePillSpy = () => {
+        const headerEl = document.querySelector(".site-header");
+        const navEl = document.getElementById("thPillNav");
+        const offset = (headerEl ? headerEl.offsetHeight : 0) + (navEl ? navEl.offsetHeight : 0) + 24;
+        const line = window.scrollY + offset;
+        let current = sectionsToWatch[0].id;
+        sectionsToWatch.forEach(s => {
+          if (s.offsetTop <= line) current = s.id;
+        });
+        setActivePill(current);
+      };
+      window.addEventListener("scroll", updatePillSpy, { passive: true });
+      window.addEventListener("resize", updatePillSpy, { passive: true });
+      updatePillSpy();
     }
 
     // 8. Video Player Trigger
@@ -4145,7 +4153,7 @@
   <style>
     /* 1. Page ko horizontally right side par hilne se mukammal rokne ke liye */
     html, body {
-      overflow-x: hidden !important;
+      overflow-x: clip !important;
       position: relative !important;
       width: 100% !important;
     }
