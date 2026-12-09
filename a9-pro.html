@@ -1741,9 +1741,8 @@
     }
     @media (max-width: 767px) {
       .mmc {
-        position: fixed;
-        left: 12px;
-        right: 12px;
+        position: sticky;
+        margin: 0 12px 14px;
         bottom: 14px;
         z-index: 10000;
         border-radius: 999px;
@@ -3388,22 +3387,6 @@
     </div>
   </section>
 
-  <!-- =========================================================
-       MOBILE MINI BOTTOM CTA BAR (mobile-mini-cta Exact Match)
-  ========================================================= -->
-  <div id="mobile-mini-cta" class="mmc">
-    <div class="mmc__content">
-      <div class="mmc__info">
-        <div class="mmc__title">A9 Pro Wireless Earbuds</div>
-        <div class="mmc__price">
-          <span>Rs.2,399</span>
-          <s>Rs.2,899</s>
-        </div>
-      </div>
-      <span class="mmc__divider" aria-hidden="true"></span>
-      <button type="button" class="mmc__btn" id="mmcBtnAction">Add to cart</button>
-    </div>
-  </div>
 
   <!-- Mini round cart button: shown instead of the bar when the footer is in view -->
   <button type="button" id="znMiniCartBtn" class="zn-mini-cart" aria-label="Add A9 Pro Wireless Earbuds to cart">
@@ -3504,6 +3487,23 @@
 
     </div>
   </footer>
+
+  <!-- =========================================================
+       MOBILE MINI BOTTOM CTA BAR (mobile-mini-cta Exact Match)
+  ========================================================= -->
+  <div id="mobile-mini-cta" class="mmc">
+    <div class="mmc__content">
+      <div class="mmc__info">
+        <div class="mmc__title">A9 Pro Wireless Earbuds</div>
+        <div class="mmc__price">
+          <span>Rs.2,399</span>
+          <s>Rs.2,899</s>
+        </div>
+      </div>
+      <span class="mmc__divider" aria-hidden="true"></span>
+      <button type="button" class="mmc__btn" id="mmcBtnAction">Add to cart</button>
+    </div>
+  </div>
 
   <!-- =======================================================
        FLOATING WHATSAPP BUTTON
@@ -3911,11 +3911,7 @@
       if (!mobileMiniCta || !btnAddToCart) return;
       const rect = btnAddToCart.getBoundingClientRect();
       const barWanted = rect.bottom < 0;
-      const footerVisible = footerEl ? footerEl.getBoundingClientRect().top < window.innerHeight : false;
-      const atFooter = barWanted && footerVisible;
-      mobileMiniCta.classList.toggle("mmc--show", barWanted && !atFooter);
-      if (znMiniCartBtn) znMiniCartBtn.classList.toggle("zn-mini-cart--show", atFooter);
-      document.body.classList.toggle("zn-at-footer", atFooter);
+      mobileMiniCta.classList.toggle("mmc--show", barWanted);
     }
     window.addEventListener("scroll", checkMmc, { passive: true });
     window.addEventListener("resize", checkMmc, { passive: true });
