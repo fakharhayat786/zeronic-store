@@ -3176,6 +3176,10 @@
       .zn-closer-lightbox.open { display: flex; }
       .zn-closer-lightbox img { max-width: 94vw; max-height: 88vh; border-radius: 12px; }
       .zn-closer-close { position: absolute; top: 16px; right: 16px; width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.15); color: #ffffff; font-size: 20px; cursor: pointer; }
+      .zn-video-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 20000; display: none; align-items: center; justify-content: center; padding: 18px; }
+      .zn-video-modal.open { display: flex; }
+      .zn-video-modal video { width: min(94vw, 430px); max-height: 88vh; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 18px; background: #000000; }
+      .zn-video-modal-close { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #ffffff; color: #111111; font-size: 22px; font-weight: 700; cursor: pointer; z-index: 2; }
     </style>
     <h2>A Closer Look at the Earbuds</h2>
     <div class="zn-closer-row" id="znCloserRow">
@@ -3200,6 +3204,10 @@
       <button type="button" class="zn-closer-close" id="znCloserClose" aria-label="Close">&times;</button>
       <img id="znCloserImg" src="" alt="M90 Pro Gaming Earbuds">
     </div>
+    <div class="zn-video-modal" id="znVideoModal" role="dialog" aria-label="Video player">
+      <button type="button" class="zn-video-modal-close" id="znVideoModalClose" aria-label="Close video">&times;</button>
+      <video id="znVideoModalPlayer" controls playsinline></video>
+    </div>
     <script>
       (function () {
         var row = document.getElementById('znCloserRow');
@@ -3221,20 +3229,20 @@
             box.classList.add('open');
           });
         });
+        var modal = document.getElementById('znVideoModal');
+        var player = document.getElementById('znVideoModalPlayer');
+        function closeModal() { modal.classList.remove('open'); player.pause(); player.removeAttribute('src'); player.load(); }
         row.querySelectorAll('.zn-closer-video').forEach(function (vCard) {
           var video = vCard.querySelector('video');
-          var playBtn = vCard.querySelector('.zn-closer-play');
           if (!video) return;
           vCard.addEventListener('click', function () {
-            if (video.paused) {
-              row.querySelectorAll('.zn-closer-video video').forEach(function (v) {
-                if (v !== video && !v.paused) { v.pause(); v.closest('.zn-closer-video').querySelector('.zn-closer-play').style.display = 'flex'; }
-              });
-              video.play(); playBtn.style.display = 'none';
-            } else { video.pause(); playBtn.style.display = 'flex'; }
+            player.src = video.getAttribute('src');
+            modal.classList.add('open');
+            player.play();
           });
-          video.addEventListener('ended', function () { playBtn.style.display = 'flex'; });
         });
+        document.getElementById('znVideoModalClose').addEventListener('click', closeModal);
+        modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
         function close() { box.classList.remove('open'); img.src = ''; }
         document.getElementById('znCloserClose').addEventListener('click', close);
         box.addEventListener('click', function (e) { if (e.target === box) close(); });
