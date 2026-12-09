@@ -3166,7 +3166,7 @@
       .zn-closer-row { display: flex; gap: 14px; overflow-x: auto; padding: 4px 16px 10px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
       .zn-closer-row::-webkit-scrollbar { display: none; }
       .zn-closer-card { position: relative; flex: 0 0 auto; width: min(44vw, 190px); aspect-ratio: 9 / 15.5; border-radius: 16px; overflow: hidden; scroll-snap-align: start; cursor: pointer; background: #f5f5f7; border: 0; padding: 0; }
-      .zn-closer-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .zn-closer-card img, .zn-closer-card video { width: 100%; height: 100%; object-fit: cover; display: block; }
       .zn-closer-card .zn-closer-label { position: absolute; top: 12px; left: 12px; right: 12px; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 800; line-height: 1.25; letter-spacing: 0.04em; color: #ffffff; text-align: left; text-shadow: 0 1px 6px rgba(0,0,0,0.55); }
       .zn-closer-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 54px; height: 54px; border-radius: 50%; background: rgba(255,255,255,0.82); display: flex; align-items: center; justify-content: center; }
       .zn-closer-play svg { width: 20px; height: 20px; fill: #111111; margin-left: 3px; }
@@ -3179,11 +3179,11 @@
     </style>
     <h2>A Closer Look at the Earbuds</h2>
     <div class="zn-closer-row" id="znCloserRow">
-      <button type="button" class="zn-closer-card" data-full="assets/m90-pro-1.jpg" aria-label="View M90 Pro sliding case with LED display">
-        <img src="assets/m90-pro-1.jpg" alt="M90 Pro sliding case with LED display" loading="lazy">
+      <div class="zn-closer-card zn-closer-video" id="znCloserVideoCard" role="button" tabindex="0" aria-label="Play M90 Pro video">
+        <video id="znCloserVideo" src="assets/m90-pro-video-1.mp4" poster="assets/m90-pro-video-1-poster.jpg" playsinline preload="metadata" loop></video>
         <span class="zn-closer-label">M90 PRO<br>GAMING BUDS</span>
-        <span class="zn-closer-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
-      </button>
+        <span class="zn-closer-play" id="znCloserPlayBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
+      </div>
       <button type="button" class="zn-closer-card" data-full="assets/m90-pro-2.jpg" aria-label="View M90 Pro earbuds with case">
         <img src="assets/m90-pro-2.jpg" alt="M90 Pro earbuds with case" loading="lazy">
         <span class="zn-closer-label">M90 PRO<br>GAMING BUDS</span>
@@ -3225,12 +3225,22 @@
         }
         row.addEventListener('scroll', progress, { passive: true });
         progress();
-        row.querySelectorAll('.zn-closer-card').forEach(function (card) {
+        row.querySelectorAll('.zn-closer-card[data-full]').forEach(function (card) {
           card.addEventListener('click', function () {
             img.src = card.dataset.full;
             box.classList.add('open');
           });
         });
+        var vCard = document.getElementById('znCloserVideoCard');
+        var video = document.getElementById('znCloserVideo');
+        var playBtn = document.getElementById('znCloserPlayBtn');
+        if (vCard && video) {
+          vCard.addEventListener('click', function () {
+            if (video.paused) { video.play(); playBtn.style.display = 'none'; }
+            else { video.pause(); playBtn.style.display = 'flex'; }
+          });
+          video.addEventListener('ended', function () { playBtn.style.display = 'flex'; });
+        }
         function close() { box.classList.remove('open'); img.src = ''; }
         document.getElementById('znCloserClose').addEventListener('click', close);
         box.addEventListener('click', function (e) { if (e.target === box) close(); });
