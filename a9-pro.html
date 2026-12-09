@@ -1188,7 +1188,7 @@
        SECTION: OVERVIEW (Custom Infographic & Feature Banners)
     ========================================================= */
     .content-section-wrap {
-      padding: 50px 0;
+      padding: 40px 0 0;
       scroll-margin-top: 130px;
     }
 
@@ -2842,8 +2842,25 @@
 .th-thumb-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .th-thumb-item.active { border-color: #0062d8; }
 @media (max-width: 768px) {
-  .whatsapp-float { bottom: 16px !important; right: 16px !important; width: 46px !important; height: 46px !important; }
+  .whatsapp-float { bottom: 84px !important; right: 16px !important; width: 46px !important; height: 46px !important; }
   .product-stage-grid { padding-bottom: 72px; }
+}
+
+/* Phase 30: overview gap, specs sizing, WhatsApp/mini-cart stacking */
+.custom-metafield-banner:only-child { margin-bottom: 0; }
+.specrows__icon { width: 28px; height: 28px; }
+.specrows__heading { font-size: 18px; font-weight: 700; }
+.specrows__body { font-size: 15px; line-height: 1.65; }
+@media (max-width: 900px) {
+  .specrows__wrap { padding: 10px 20px; }
+  .specrows__row { padding: 18px 0; gap: 8px; }
+  .specrows__heading { font-size: 18px; font-weight: 700; }
+  .specrows__body { font-size: 15px; line-height: 1.65; color: #374151; }
+}
+@media (max-width: 767px) {
+  .zn-mini-cart { bottom: 74px; }
+  .whatsapp-float { transition: bottom 0.3s ease, transform 0.25s ease, box-shadow 0.25s ease; }
+  body.zn-at-footer .whatsapp-float { bottom: 16px !important; }
 }
 </style>
 </head>
@@ -3224,38 +3241,17 @@
         <!-- Row 3 -->
         <article class="specrows__row">
           <div class="specrows__head">
-            <svg class="specrows__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-            <h3 class="specrows__heading">Connectivity</h3>
-          </div>
-          <div class="specrows__body">
-            Bluetooth wireless connection for music and calls
-          </div>
-        </article>
-
-        <!-- Row 4 -->
-        <article class="specrows__row">
-          <div class="specrows__head">
             <svg class="specrows__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 10v3m4-6v9m4-12v15m4-10v5m4-8v11m4-6v3"></path></svg>
             <h3 class="specrows__heading">Audio Technology</h3>
           </div>
           <div class="specrows__body">
-            <strong>Noise Reduction:</strong> ANC<br />
+            <strong>Active Noise Cancellation (ANC):</strong> Yes<br />
+            <strong>Driver Size:</strong> 13mm<br />
             <strong>Sound:</strong> Clear stereo sound for music and calls
           </div>
         </article>
 
-        <!-- Row 5 -->
-        <article class="specrows__row">
-          <div class="specrows__head">
-            <svg class="specrows__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M6 12h4m-2-2v4"></path></svg>
-            <h3 class="specrows__heading">Use Cases</h3>
-          </div>
-          <div class="specrows__body">
-            Music, calls and everyday use
-          </div>
-        </article>
-
-        <!-- Row 6 -->
+        <!-- Row 4 -->
         <article class="specrows__row">
           <div class="specrows__head">
             <svg class="specrows__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"></path><path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"></path><path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"></path></svg>
@@ -3266,47 +3262,38 @@
           </div>
         </article>
 
-        <!-- Row 7 -->
+        <!-- Row 5 -->
+        <article class="specrows__row">
+          <div class="specrows__head">
+            <svg class="specrows__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c3 4 6 7.2 6 10.5a6 6 0 1 1-12 0C6 10.2 9 7 12 3z"></path></svg>
+            <h3 class="specrows__heading">Water Resistance</h3>
+          </div>
+          <div class="specrows__body">
+            <strong>IPX5:</strong> Sweat and water resistant
+          </div>
+        </article>
+
+        <!-- Row 6 -->
         <article class="specrows__row">
           <div class="specrows__head">
             <svg class="specrows__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect><polyline points="17 2 12 7 7 2"></polyline></svg>
             <h3 class="specrows__heading">Charging</h3>
           </div>
           <div class="specrows__body">
-            <strong>Type:</strong> Type-C, 1 hour fast charge
+            <strong>Type:</strong> Type-C<br />
+            <strong>Charging Time:</strong> 1 hour fast charge
           </div>
         </article>
 
-        <!-- Row 8 -->
+        <!-- Row 7 -->
         <article class="specrows__row">
           <div class="specrows__head">
             <svg class="specrows__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="6" width="18" height="12" rx="2"></rect><path d="M23 13v-2"></path></svg>
             <h3 class="specrows__heading">Battery</h3>
           </div>
           <div class="specrows__body">
-            <strong>Playback:</strong> Up to 5 hours, up to 36 hours with charging case
-          </div>
-        </article>
-
-        <!-- Row 9 -->
-        <article class="specrows__row">
-          <div class="specrows__head">
-            <svg class="specrows__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-            <h3 class="specrows__heading">Support</h3>
-          </div>
-          <div class="specrows__body">
-            For wrong, broken or damaged items, contact support within 48 hours of delivery with video proof.
-          </div>
-        </article>
-
-        <!-- Row 10 -->
-        <article class="specrows__row">
-          <div class="specrows__head">
-            <svg class="specrows__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="21 8 21 21 3 21 3 8"></polyline><rect x="1" y="3" width="22" height="5"></rect><line x1="10" y1="12" x2="14" y2="12"></line></svg>
-            <h3 class="specrows__heading">Delivery</h3>
-          </div>
-          <div class="specrows__body">
-            Cash on Delivery available with free shipping across Pakistan.
+            <strong>Playtime:</strong> Up to 5 hours<br />
+            <strong>With Charging Case:</strong> Up to 36 hours
           </div>
         </article>
 
@@ -3349,7 +3336,7 @@
       <div class="th-faq-card">
         <h2 class="th-faq-title">Frequently asked questions</h2>
 
-        <details class="th-faq-item" open>
+        <details class="th-faq-item">
           <summary class="th-faq-q">
             <span>Q: Is Cash on Delivery available for A9 Pro Wireless Earbuds?</span>
             <svg class="th-faq-caret" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
@@ -3928,6 +3915,7 @@
       const atFooter = barWanted && footerVisible;
       mobileMiniCta.classList.toggle("mmc--show", barWanted && !atFooter);
       if (znMiniCartBtn) znMiniCartBtn.classList.toggle("zn-mini-cart--show", atFooter);
+      document.body.classList.toggle("zn-at-footer", atFooter);
     }
     window.addEventListener("scroll", checkMmc, { passive: true });
     window.addEventListener("resize", checkMmc, { passive: true });
