@@ -9,7 +9,7 @@
    Everything lives inside one IIFE so it cannot clash with each page's own
    inline script (which still owns openCart/closeCart, menus and galleries).
    Catalogue source of truth is products.json. Keep FALLBACK below in sync
-   with products.json — it is only used when products.json cannot be fetched
+   with products.json - it is only used when products.json cannot be fetched
    (for example on a static preview without the Express server).
    ========================================================================== */
 (function () {
@@ -150,7 +150,7 @@
     try {
       window.localStorage.setItem(CART_KEY, JSON.stringify(cart));
     } catch (e) {
-      /* Storage unavailable (private mode) — cart still works in memory. */
+      /* Storage unavailable (private mode) - cart still works in memory. */
     }
   }
 
@@ -532,7 +532,7 @@
     var q = (query || '').trim().toLowerCase();
     var cards = productCards();
     if (!cards.length) {
-      /* No catalogue on this page — search on the homepage instead. */
+      /* No catalogue on this page - search on the homepage instead. */
       if (q) window.location.href = 'index.html?q=' + encodeURIComponent(q);
       return;
     }
